@@ -1,5 +1,9 @@
 {
     "name": "agenticmorf/laravel-ai-model-manager",
+    "homepage": "https://github.com/AgenticMorf/laravel-ai-model-manager",
+    "support": {
+        "source": "https://github.com/AgenticMorf/laravel-ai-model-manager"
+    },
     "description": "LLM connection configuration with encrypted credentials, hierarchical resolution, and FluxUI",
     "type": "library",
     "license": "MIT",
@@ -8,12 +12,41 @@
         "laravel/ai": "^0.2",
         "laravel/framework": "^11.0|^12.0"
     },
+    "require-dev": {
+        "christhompsontldr/laravel-docit": "^1.0",
+        "livewire/flux": "^2.0",
+        "mockery/mockery": "^1.6",
+        "orchestra/pest-plugin-testbench": "^4.0",
+        "orchestra/testbench": "^10.0",
+        "pestphp/pest": "^4.0",
+        "pestphp/pest-plugin-laravel": "^4.0",
+        "pestphp/pest-plugin-mutate": "^4.0",
+        "pestphp/pest-plugin-type-coverage": "^4.0",
+        "phpunit/phpunit": "^12.0"
+    },
     "suggest": {
         "livewire/flux": "For ConnectionIndex and ConnectionForm UI"
     },
     "autoload": {
         "psr-4": {
             "AgenticMorf\\LaravelAIModelManager\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "AgenticMorf\\LaravelAIModelManager\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "docit": "php vendor/bin/build-docs",
+        "test": "bash -c 'cd ../.. && vendor/bin/pest plugins/laravel-ai-model-manager/tests --configuration=plugins/laravel-ai-model-manager/phpunit.xml'",
+        "test:coverage": "bash -c 'cd ../.. && XDEBUG_MODE=coverage vendor/bin/pest plugins/laravel-ai-model-manager/tests --configuration=plugins/laravel-ai-model-manager/phpunit.xml --coverage'",
+        "test:type-coverage": "bash -c 'cd ../.. && vendor/bin/pest plugins/laravel-ai-model-manager/tests --configuration=plugins/laravel-ai-model-manager/phpunit.xml --type-coverage'",
+        "test:mutation": "bash -c 'cd ../.. && XDEBUG_MODE=coverage vendor/bin/pest plugins/laravel-ai-model-manager/tests --configuration=plugins/laravel-ai-model-manager/phpunit.xml --mutate --everything --covered-only --class=AgenticMorf\\\\LaravelAIModelManager'"
+    },
+    "config": {
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
         }
     },
     "extra": {
